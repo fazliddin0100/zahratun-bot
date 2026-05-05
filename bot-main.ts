@@ -1,7 +1,11 @@
 import { createClient } from '@supabase/supabase-js';
 import dotenv from 'dotenv';
+import express from 'express';
 import { Bot, InlineKeyboard, Keyboard } from 'grammy';
 import path from 'path';
+
+const app = express();
+const port = process.env.PORT || 3000;
 
 const root = path.join(__dirname, '..');
 dotenv.config({ path: path.join(root, '.env') });
@@ -216,7 +220,7 @@ bot.command('start', async (ctx) => {
   if (!u) return;
   sessions.delete(u);
   await ctx.reply(
-    "Xush kelibsiz Zahratun kompaniyasining nazorat botiga.\n\nDavom etish uchun telefon raqamingizni yuboring (tugma orqali).",
+    'Xush kelibsiz Zahratun kompaniyasining nazorat botiga.\n\nDavom etish uchun telefon raqamingizni yuboring (tugma orqali).',
     { reply_markup: CONTACT_KB },
   );
 });
@@ -402,7 +406,7 @@ bot.on('message:text', async (ctx) => {
   if (t === '/start' || t.startsWith('/start@')) {
     sessions.delete(u);
     await ctx.reply(
-      "Xush kelibsiz Zahratun kompaniyasining nazorat botiga.\n\nDavom etish uchun telefon raqamingizni yuboring (tugma orqali).",
+      'Xush kelibsiz Zahratun kompaniyasining nazorat botiga.\n\nDavom etish uchun telefon raqamingizni yuboring (tugma orqali).',
       { reply_markup: CONTACT_KB },
     );
     return;
@@ -417,8 +421,13 @@ bot.on('message:text', async (ctx) => {
     const kb = new InlineKeyboard();
     for (const task of tasks.slice(0, 10)) {
       const bn = firstBranchName((task as { branches?: unknown }).branches);
-      const ct = firstChecklistTitle((task as { checklists?: unknown }).checklists);
-      kb.text(`${ct ?? 'Checklist'} · ${bn ?? 'Filial'}`, `task:${task.id}`).row();
+      const ct = firstChecklistTitle(
+        (task as { checklists?: unknown }).checklists,
+      );
+      kb.text(
+        `${ct ?? 'Checklist'} · ${bn ?? 'Filial'}`,
+        `task:${task.id}`,
+      ).row();
     }
     await ctx.reply('Kutilayotgan tekshiruvlar\n\nFilialni tanlang:', {
       reply_markup: kb,
@@ -452,4 +461,12 @@ void bot.start({
   allowed_updates: ['message', 'callback_query'],
   drop_pending_updates: true,
   onStart: () => console.log('✅ Zahratun bot ishga tushdi (grammy polling).'),
+});
+
+app.get('/', (_, res) => {
+  res.send('Zahratun bot is running');
+});
+
+app.listen(port, () => {
+  console.log('🌐 Fake server running on port', port);
 });
