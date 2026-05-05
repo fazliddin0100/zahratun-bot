@@ -2,21 +2,23 @@
   "name": "zahratun-bot",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "bot-main.ts",
   "scripts": {
-    "start": "nodemon index.js",
-    "dev": "nodemon --watch . --ext js --exec node index.js"
+    "start": "nodemon --watch . --ext ts,js --exec \"npx ts-node --transpile-only bot-main.ts\"",
+    "dev": "nodemon --watch . --ext ts,js --exec \"npx ts-node --transpile-only bot-main.ts\""
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.14",
+    "ts-node": "^10.9.2"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.104.0",
     "dotenv": "^17.4.2",
-    "node-telegram-bot-api": "^0.67.0"
+    "express": "^5.2.1",
+    "grammy": "^1.38.3"
   }
 }
