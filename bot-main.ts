@@ -5,7 +5,7 @@ import { Bot, InlineKeyboard, Keyboard } from 'grammy';
 import path from 'path';
 
 const app = express();
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 8000;
 
 const root = path.join(__dirname, '..');
 dotenv.config({ path: path.join(root, '.env') });
